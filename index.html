@@ -1,0 +1,179 @@
+01.20 11:53 AM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Zenorain Afzal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap');
+
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e8,#ffeef6);
+    font-family:'Poppins',sans-serif;
+}
+
+/* Rose petals */
+.petal{
+    position:fixed;
+    top:-50px;
+    width:25px;
+    height:25px;
+    background:radial-gradient(circle,#ff5fa2,#c2185b);
+    border-radius:50% 50% 50% 0;
+    transform:rotate(45deg);
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Card */
+.card{
+    width:330px;
+    height:460px;
+    background:#fff0f6;
+    border-radius:22px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    text-align:center;
+    padding:30px 20px;
+    position:relative;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    color:#c2185b;
+    margin-top:40px;
+}
+
+.name{
+    font-size:20px;
+    color:#880e4f;
+    margin-top:10px;
+}
+
+.message{
+    margin-top:25px;
+    font-size:15px;
+    color:#5f2a44;
+    line-height:1.7;
+}
+
+button{
+    margin-top:35px;
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    background:#c2185b;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#880e4f;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Rose petals -->
+<script>
+for(let i=0;i<25;i++){
+    let petal=document.createElement("div");
+    petal.className="petal";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(6+Math.random()*6)+"s";
+    petal.style.opacity=Math.random();
+    document.body.appendChild(petal);
+}
+</script>
+
+<div class="card">
+
+    <!-- PAGE 1 -->
+    <div class="page active">
+        <h1>Happy Birthday</h1>
+        <div class="name">Zenorain Afzal </div>
+        <div class="message">
+            This is your day to shine, to smile, and to               feel loved. Enjoy every second " .
+             May each moment of your day and life be filled with the kind of happiness that makes your heart smile.
+        </div>
+        <button onclick="nextPage()">Next Surprise ➜</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+        <h1>For You </h1>
+        <div class="message">
+            This is your day, my love--the day my world was blessed with you. Every smile of yours sets my heart on fire, and today I want you to feel how deeply you are desired, cherished, and loved . Enjoy every moment of this day, because you are my greatest feeling, my favorite heartbeat .
+        </div>
+        <button onclick="nextPage()">One More </button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+        <h1>Always Special </h1>
+        <div class="message">
+           Every moment with you feels like magic, and today I want you to feel how intensely you are loved, wanted, and treasured🫂🥰🥰.
+         May every dream you hold  
+            gently come true   
+            Stay happy, stay blessed,  
+            and keep shining ✨
+        </div>
+        <button onclick="nextPage()">Final Surprise </button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page">
+        <h1>With Love </h1>
+        <div class="message">
+            Happy Birthday once again,  
+            Zenorain Afzal   
+            You are cherished today  
+            and always 
+        </div>
+        <button onclick="restart()">Replay </button>
+    </div>
+
+</div>
+
+<script>
+let current=0;
+let pages=document.querySelectorAll(".page");
+
+function nextPage(){
+    pages[current].classList.remove("active");
+    current=(current+1)%pages.length;
+    pages[current].classList.add("active");
+}
+
+function restart(){
+    pages[current].classList.remove("active");
+    current=0;
+    pages[current].classList.add("active");
+}
+</script>
+
+</body>
+</html>
